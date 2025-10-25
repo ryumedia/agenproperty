@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Agen Properti</title>
+    <!-- Muat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Muat Font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Menggunakan font Inter sebagai default */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Style untuk scrollbar agar lebih tipis */
+        .mobile-screen::-webkit-scrollbar {
+            width: 4px;
+        }
+        .mobile-screen::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 20px;
+        }
+        .mobile-screen::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+    </style>
+</head>
+<body class="bg-gray-300 flex items-center justify-center min-h-screen p-4">
+
+    <!-- Wrapper untuk simulasi layar mobile -->
+    <!-- Ukuran 410x880px untuk rasio ~16:9 (seperti iPhone 12 Pro Max) -->
+    <div class="w-full max-w-[410px] h-[880px] bg-gray-100 shadow-2xl rounded-3xl border-8 border-black overflow-hidden relative">
+        
+        <!-- Konten Aplikasi Utama -->
+        <div class="h-full overflow-y-auto pb-20 mobile-screen">
+
+            <!-- Bagian Header dengan Gambar Latar -->
+            <header class="relative h-44">
+                <!-- Gambar Latar -->
+                <div class="absolute inset-0">
+                    <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" 
+                         alt="Latar Belakang Properti" 
+                         class="w-full h-full object-cover">
+                    <!-- Overlay Gelap -->
+                    <div class="absolute inset-0 bg-black/60"></div>
+                </div>
+
+                <!-- Konten Header -->
+                <div class="relative z-10 p-4 text-white">
+                    <!-- Baris Atas: Info & Foto Profil -->
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-xs font-light">Agen Properti Indonesia • ID-98765</p>
+                            <p class="text-xs font-light">AGENPRO</p>
+                        </div>
+                        <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjRBYnNrJZiPoGozkDKuifdUTIx7A06tLhRvR00WlGWpXgAhxM3vEwgiYLw9ClUd4SlGnbdb2F4k9qYm_8z-Hz3cOoZEPAQi03Gvkt1w49BN99Ld5Iel8dApwhEDZEac8MJiHur4XPVTqD1R7jhX4jCw3msz7BKa7oEs5YacgB7-zPlBbiCH8SJ_cm41vM" 
+                             alt="Foto Profil Agen" 
+                             class="w-12 h-12 rounded-full border-2 border-white object-cover">
+                    </div>
+                    <!-- Baris Bawah: Judul Halaman -->
+                    <div class="mt-2">
+                        <h1 class="text-xl font-bold">ACHMAD JAZULI</h1>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Konten Utama -->
+            <main class="p-4 relative z-20">
+                
+                <!-- Kartu Komisi (Overlap Header) -->
+                <div class="-mt-20">
+                    <!-- Kartu Total Komisi -->
+                    <div class="bg-gradient-to-b from-blue-600 to-blue-800 text-white p-5 rounded-xl shadow-lg text-center mb-4">
+                        <div class="flex items-center justify-center space-x-1 text-sm font-light opacity-90">
+                            <span>Total Komisi</span>
+                        </div>
+                        <p class="text-4xl font-extrabold mt-1">Rp 5.100.000</p>
+                    </div>
+
+                    <!-- Kartu Proyeksi & Belum Dicairkan -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gradient-to-b from-blue-500 to-blue-700 text-white p-4 rounded-xl shadow-md">
+                            <div class="flex items-center space-x-1 text-xs font-light opacity-90">
+                                <span>Proyeksi Komisi</span>
+                            </div>
+                            <p class="text-xl font-bold mt-1">Rp 3.170.000</p>
+                        </div>
+                        <div class="bg-gradient-to-b from-blue-500 to-blue-700 text-white p-4 rounded-xl shadow-md">
+                            <div class="flex items-center space-x-1 text-xs font-light opacity-90">
+                                <span>Belum Dicairkan</span>
+                            </div>
+                            <p class="text-xl font-bold mt-1">Rp 1.500.000</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bagian Status Listing -->
+                <section class="mt-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-2">Status Listing</h2>
+                    <p class="font-semibold text-gray-600 text-center mb-4 text-lg">Total Listing 22</p>
+
+                    <!-- Grid Status -->
+                    <div class="grid grid-cols-2 gap-4">
+                        
+                        <!-- Kartu Status 1 -->
+                        <div class="bg-white p-4 rounded-xl shadow-md flex justify-between items-start">
+                            <div>
+                                <span class="text-sm text-gray-600 block">Listing Aktif</span>
+                                <span class="text-3xl font-bold text-gray-900">16</span>
+                            </div>
+                            <div class="bg-blue-50 p-3 rounded-full">
+                                <!-- Ikon Rumah (diganti) -->
+                                <!-- Ikon Bangunan (Gedung Kantor) -->
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-blue-600">
+                                    <path fill-rule="evenodd" d="M3.75 3.007c0-.98.79-1.77 1.77-1.77h12.96c.98 0 1.77.79 1.77 1.77v17.986c0 .98-.79 1.77-1.77 1.77H5.52c-.98 0-1.77-.79-1.77-1.77V3.007Zm1.5 0v1.5h1.5v-1.5h-1.5Zm1.5 3v1.5h-1.5v-1.5h1.5Zm-1.5 3v1.5h1.5v-1.5h-1.5Zm1.5 3v1.5h-1.5v-1.5h1.5Zm-1.5 3v1.5h1.5v-1.5h-1.5Zm1.5 3v1.5h-1.5v-1.5h1.5Zm-1.5 3v1.5h1.5v-1.5h-1.5Zm11.25-15v1.5h-7.5v-1.5h7.5Zm-7.5 3v1.5h7.5v-1.5h-7.5Zm7.5 3v1.5h-7.5v-1.5h7.5Zm-7.5 3v1.5h7.5v-1.5h-7.5Zm7.5 3v1.5h-7.5v-1.5h7.5Zm-7.5 3v1.5h7.5v-1.5h-7.5Z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Kartu Status 2 -->
+                        <div class="bg-white p-4 rounded-xl shadow-md flex justify-between items-start">
+                            <div>
+                                <span class="text-sm text-gray-600 block">Terjual</span>
+                                <span class="text-3xl font-bold text-gray-900">5</span>
+                            </div>
+                            <div class="bg-green-50 p-3 rounded-full">
+                                <!-- Ikon Kalender -->
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-green-600">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5m-18 0h18" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Kartu Status 3 -->
+                        <div class="bg-white p-4 rounded-xl shadow-md flex justify-between items-start">
+                            <div>
+                                <span class="text-sm text-gray-600 block">Prospek</span>
+                                <span class="text-3xl font-bold text-gray-900">12</span>
+                            </div>
+                            <div class="bg-yellow-50 p-3 rounded-full">
+                                <!-- Ikon Grup Pengguna -->
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-yellow-600">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Kartu Status 4 -->
+                        <div class="bg-white p-4 rounded-xl shadow-md flex justify-between items-start">
+                            <div>
+                                <span class="text-sm text-gray-600 block">Closing</span>
+                                <span class="text-3xl font-bold text-gray-900">4</span>
+                            </div>
+                            <div class="bg-red-50 p-3 rounded-full">
+                                <!-- Ikon OK -->
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-red-600">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.633 10.25c.806 0 1.533-.446 2.031-1.08a9.041 9.041 0 0 1 2.861-2.4c.723-.384 1.35-.956 1.653-1.715a4.498 4.498 0 0 0 .322-1.672V2.75a.75.75 0 0 1 .75-.75 2.25 2.25 0 0 1 2.25 2.25c0 1.152-.26 2.243-.723 3.218-.266.558.107 1.282.725 1.282m0 0h3.126c1.026 0 1.945.694 2.054 1.715.045.422.068.85.068 1.285a11.95 11.95 0 0 1-2.649 7.521c-.388.482-.987.729-1.605.729H13.48c-.483 0-.964-.078-1.423-.23l-3.114-1.04a4.501 4.501 0 0 0-1.423-.23H5.904m10.598-9.75H14.25M5.904 18.5c.083.205.173.405.27.602.197.4-.078.898-.523.898h-.908c-.889 0-1.713-.518-1.972-1.368a12 12 0 0 1-.521-3.507c0-1.553.295-3.036.831-4.398C3.387 9.953 4.167 9.5 5 9.5h1.053c.472 0 .745.556.5.96a8.958 8.958 0 0 0-1.302 4.665c0 1.194.232 2.333.654 3.375Z" />
+                                </svg>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Kartu Bagikan Link -->
+                    <div class="bg-white p-2 rounded-xl shadow-md flex justify-between items-center mt-4 cursor-pointer hover:bg-gray-50 active:bg-gray-100">
+                        <span class="text-md font-semibold text-gray-800 ml-4">Bagikan Link Website</span>
+                        <div class="bg-indigo-50 p-2 rounded-full mr-2">
+                            <!-- Ikon Share -->
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4 text-indigo-600">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 1 0 0 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186 9.566-5.314m-9.566 5.314 9.566 5.314m0 0a2.25 2.25 0 1 0 3.935 2.186 2.25 2.25 0 0 0-3.935-2.186Zm0-12.814a2.25 2.25 0 1 0 3.933-2.185 2.25 2.25 0 0 0-3.933 2.185Z" />
+                            </svg>
+                        </div>
+                    </div>
+                    <!-- Akhir Kartu Bagikan Link -->
+
+                </section>
+
+                <!-- Bagian Daftar Properti -->
+                <section class="mt-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Daftar Properti Anda</h2>
+
+                    <!-- Wadah untuk kartu-kartu properti -->
+                    <div class="space-y-5">
+
+                        <!-- Kartu Properti 1 -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-lg">
+                            <!-- Gambar Properti -->
+                            <img class="w-full h-44 object-cover" src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80" alt="Rumah Minimalis Modern">
+                            
+                            <!-- Konten Kartu -->
+                            <div class="p-4">
+                                <p class="text-2xl font-bold text-gray-900">Rp 1.2 Miliar</p>
+                                <p class="text-md font-semibold text-gray-700 mt-1">Rumah Minimalis, Pondok Indah</p>
+                                
+                                <!-- Detail Komisi & Diskon -->
+                                <div class="mt-3 space-y-2 text-sm">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Komisi Agen:</span>
+                                        <span class="font-semibold text-green-600">2.5% (Rp 30.000.000)</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Diskon Agen:</span>
+                                        <span class="font-semibold text-red-600">Rp 2.000.000</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Tombol Bagikan -->
+                                <div class="border-t border-gray-200 mt-4 pt-3">
+                                    <button class="w-full bg-indigo-600 text-white font-semibold py-2 px-4 rounded-lg flex items-center justify-center space-x-2 hover:bg-indigo-700 active:bg-indigo-800 transition-colors">
+                                        <!-- Ikon Share -->
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 1 0 0 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186 9.566-5.314m-9.566 5.314 9.566 5.314m0 0a2.25 2.25 0 1 0 3.935 2.186 2.25 2.25 0 0 0-3.935-2.186Zm0-12.814a2.25 2.25 0 1 0 3.933-2.185 2.25 2.25 0 0 0-3.933 2.185Z" />
+                                        </svg>
+                                        <span>Bagikan Link</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kartu Properti 2 -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-lg">
+                            <!-- Gambar Properti -->
+                            <img class="w-full h-44 object-cover" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Rumah Klasik Elegan">
+                            
+                            <!-- Konten Kartu -->
+                            <div class="p-4">
+                                <p class="text-2xl font-bold text-gray-900">Rp 3.5 Miliar</p>
+                                <p class="text-md font-semibold text-gray-700 mt-1">Rumah Klasik Elegan, Menteng</p>
+                                
+                                <!-- Detail Komisi & Diskon -->
+                                <div class="mt-3 space-y-2 text-sm">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Komisi Agen:</span>
+                                        <span class="font-semibold text-green-600">3% (Rp 105.000.000)</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Diskon Agen:</span>
+                                        <span class="font-semibold text-red-600">Rp 10.000.000</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Tombol Bagikan -->
+                                <div class="border-t border-gray-200 mt-4 pt-3">
+                                    <button class="w-full bg-indigo-600 text-white font-semibold py-2 px-4 rounded-lg flex items-center justify-center space-x-2 hover:bg-indigo-700 active:bg-indigo-800 transition-colors">
+                                        <!-- Ikon Share -->
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 1 0 0 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186 9.566-5.314m-9.566 5.314 9.566 5.314m0 0a2.25 2.25 0 1 0 3.935 2.186 2.25 2.25 0 0 0-3.935-2.186Zm0-12.814a2.25 2.25 0 1 0 3.933-2.185 2.25 2.25 0 0 0-3.933 2.185Z" />
+                                        </svg>
+                                        <span>Bagikan Link</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kartu Properti 3 -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-lg">
+                            <!-- Gambar Properti -->
+                            <img class="w-full h-44 object-cover" src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=800&q=80" alt="Rumah Suburban">
+                            
+                            <!-- Konten Kartu -->
+                            <div class="p-4">
+                                <p class="text-2xl font-bold text-gray-900">Rp 850.000.000</p>
+                                <p class="text-md font-semibold text-gray-700 mt-1">Rumah Nyaman, Bintaro Sektor 9</p>
+                                
+                                <!-- Detail Komisi & Diskon -->
+                                <div class="mt-3 space-y-2 text-sm">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Komisi Agen:</span>
+                                        <span class="font-semibold text-green-600">2.5% (Rp 21.250.000)</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Diskon Agen:</span>
+                                        <span class="font-semibold text-red-600">Rp 1.500.000</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Tombol Bagikan -->
+                                <div class="border-t border-gray-200 mt-4 pt-3">
+                                    <button class="w-full bg-indigo-600 text-white font-semibold py-2 px-4 rounded-lg flex items-center justify-center space-x-2 hover:bg-indigo-700 active:bg-indigo-800 transition-colors">
+                                        <!-- Ikon Share -->
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 1 0 0 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186 9.566-5.314m-9.566 5.314 9.566 5.314m0 0a2.25 2.25 0 1 0 3.935 2.186 2.25 2.25 0 0 0-3.935-2.186Zm0-12.814a2.25 2.25 0 1 0 3.933-2.185 2.25 2.25 0 0 0-3.933 2.185Z" />
+                                        </svg>
+                                        <span>Bagikan Link</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- Padding tambahan di bawah agar tidak tertutup nav-bar -->
+                <div class="h-24"></div>
+
+            </main>
+        </div>
+
+        <!-- Navigasi Bawah -->
+        <nav class="absolute bottom-0 left-0 right-0 h-20 bg-white border-t border-gray-200 grid grid-cols-3 gap-1 p-2 rounded-b-3xl z-30">
+            <!-- Item Nav 1 (Aktif) -->
+            <a href="#" class="flex flex-col items-center justify-center text-xs font-medium rounded-lg p-2 bg-blue-50 text-blue-600">
+                <!-- Ikon Dashboard (Solid) -->
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-6 h-6 mb-1">
+                    <path fill-rule="evenodd" d="M4.25 2A2.25 2.25 0 002 4.25v2.5A2.25 2.25 0 004.25 9h2.5A2.25 2.25 0 009 6.75v-2.5A2.25 2.25 0 006.75 2h-2.5zm0 9A2.25 2.25 0 002 13.25v2.5A2.25 2.25 0 004.25 18h2.5A2.25 2.25 0 009 15.75v-2.5A2.25 2.25 0 006.75 11h-2.5zm9-9A2.25 2.25 0 0011 4.25v2.5A2.25 2.25 0 0013.25 9h2.5A2.25 2.25 0 0018 6.75v-2.5A2.25 2.25 0 0015.75 2h-2.5zm0 9A2.25 2.25 0 0011 13.25v2.5A2.25 2.25 0 0013.25 18h2.5A2.25 2.25 0 0018 15.75v-2.5A2.25 2.25 0 0015.75 11h-2.5z" clip-rule="evenodd" />
+                </svg>
+                <span>Dashboard</span>
+            </a>
+            <!-- Item Nav 2 -->
+            <a href="#" class="flex flex-col items-center justify-center text-xs font-medium rounded-lg p-2 text-gray-500 hover:bg-gray-50">
+                <!-- Ikon Kelola Listing (Outline) -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 mb-1">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418" />
+                </svg>
+                <span>Kelola Halaman</span>
+            </a>
+            <!-- Item Nav 3 -->
+            <a href="#" class="flex flex-col items-center justify-center text-xs font-medium rounded-lg p-2 text-gray-500 hover:bg-gray-50">
+                <!-- Ikon Leads (Outline) -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 mb-1">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.003l-1.07-1.913a1.125 1.125 0 00-1.631-.622 4.125 4.125 0 00-7.533 2.493M12.75 12c0 1.242.98 2.25 2.25 2.25S17.25 13.242 17.25 12A2.25 2.25 0 0015 9.75S12.75 9.75 12.75 12zM10.5 8.25c0 1.242.98 2.25 2.25 2.25S15 9.492 15 8.25A2.25 2.25 0 0012.75 6S10.5 6 10.5 8.25zM6 12c0 1.242.98 2.25 2.25 2.25S10.5 13.242 10.5 12A2.25 2.25 0 008.25 9.75S6 9.75 6 12z" />
+                </svg>
+                <span>Leads</span>
+            </a>
+        </nav>
+
+    </div>
+
+</body>
+</html>
+
+
+
+
+
